@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="sr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta http-equiv="content-language" content="sr">
+    <title>Coa R32</title>
+    <link rel="icon" href="Slike/VW.png" type="image/png">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            background-color: #000;
+            overflow-x: auto;
+        }
+        .container {
+            width: 1820px;
+            margin: 0 auto;
+            padding: 20px;
+            transform-origin: top left;
+            transform: scale(min(1, calc(100vw / 1920)));
+        }
+        .top-section{
+            background: linear-gradient(to bottom, #0f3057, #000000);
+        }
+        .bottom-section {
+            background: linear-gradient(to bottom, #000000, #0f3057, #000000);
+        }
+        .bottom-section img {
+            border-radius: 25px;
+        }
+        h1 {
+            color: #fff;
+            text-align: center;
+            margin: 0;
+            padding-top: 20px;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        h2 {
+            color: #fff;
+            text-align: center;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 24px;
+            margin-top: 50px;
+            margin-bottom: -20px;
+        }
+        img {
+            height: 500px;
+            width: auto;
+            display: block;
+            margin-bottom: 20px;
+        }
+        .center {
+            margin: 0px;
+            height: 750px;
+        }
+        .top-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 25px 200px;
+        }
+        .top-descr {
+            color: white;
+            font-size: 24px;
+            max-width: 275px;
+            max-height: 500px;
+            word-wrap: break-word;
+            border: 2px solid white;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 25px;
+            padding: 20px;
+        }
+        .top-descl {
+            color: white;
+            font-size: 28px;
+            max-width: 275px;
+            max-height: 500px;
+            word-wrap: break-word;
+            border: 2px solid white;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 25px;
+            padding: 20px;
+        }
+        .left, .right {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 25px 200px;            position: relative;        }
+        .descr {
+            color: white;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            font-size: 24px;
+            max-width: 500px;
+            max-height: 300px;
+            margin-right: 350px;
+            word-wrap: break-word;
+            border: 2px solid white;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 25px;
+            padding: 20px;
+        }
+        .descr3 {
+            color: white;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            font-size: 22px;
+            max-width: 550px;
+            max-height: 350px;
+            margin-right: 350px;
+            word-wrap: break-word;
+            border: 2px solid white;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 25px;
+            padding: 20px;
+        }
+        .descl {
+            color: white;
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            font-size: 24px;
+            max-width: 500px;
+            max-height: 300px;
+            margin-left: 350px;
+            word-wrap: break-word;
+            border: 2px solid white;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 25px;
+            padding: 20px;
+        }
+        .spacer {
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+        .carbon-line {
+            background-image: url('Slike/CarbonLine2.png');
+            background-repeat: repeat-x;
+            height: 50px;
+            margin-top: 50px;
+            margin-bottom: 50px;
+            width: calc(100% + 20px);
+            margin-left: -20px;
+            margin-right: -20px;
+        }
+        @media (max-width: 1439px) {
+            .container {
+                width: 955px;
+                transform: scale(min(1, calc(100vw / 1080)));
+                padding: 10px;
+            }
+            img {
+                height: 300px;
+                margin-bottom: 15px;
+            }
+            .carbon-line, .carbon-line1 {
+                height: 30px;
+                margin: 30px 0;
+            }
+            h1 {
+                font-size: 28px;
+                padding-top: 15px;
+            }
+            .left, .right, .top-flex {
+                margin-left: 10px;
+                margin-right: 10px;
+            }
+        }
+        .carbon-line1 {
+            background-image: url('Slike/CarbonLine2.png');
+            background-repeat: repeat-x;
+            height: 50px;
+            width: calc(100% + 20px);
+            margin-left: -20px;
+            margin-right: -20px;
+        }
+        .carbon-line2 {
+            background-image: url('Slike/CarbonLine2.png');
+            background-repeat: repeat-x;
+            height: 50px;
+            width: calc(100% + 20px);
+            margin-left: -20px;
+            margin-right: -20px;
+            margin-bottom: 50px;
+        }
+        .image {
+            position: relative;
+        }
+        .video-section {
+            background: linear-gradient(to bottom, #000000, #0f3057, #000000);
+            padding-bottom: 50px;
+            padding-top: 10px;
+        }
+        .video-container {
+            position: relative;
+            margin: auto;
+            width: 600px;
+            height: 600px;
+        }
+        #video-poster {
+            z-index: 2;
+        }
+        #video {
+            z-index: 1;
+        }
+        #close-btn {
+            z-index: 4;
+        }
+        .music-container {
+            display: grid;
+            grid-template-areas: "a b" "c c";
+            gap: 20px;
+            background: linear-gradient(to bottom, #000000, #0f3057, #000000);
+            padding: 20px;
+            min-height: 500px;
+        }
+        .audio-title {
+            width: 100%;
+            color: white;
+            text-align: center;
+            font-size: 30px;
+            margin-top: 30px;
+            padding-bottom: -20px;
+        }
+        .audio-title1 {
+            width: 100%;
+            color: white;
+            text-align: center;
+            font-size: 30px;
+            margin-top: 70px;
+            padding-bottom: -20px;
+        }
+        .music-grid {
+            display: grid;
+            place-items: center;
+            min-height: 200px + 30px;
+        }
+        .music-player {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid white;
+            border-radius: 25px;
+            padding: 10px 20px;
+            margin: 0 auto;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 550px;
+            height: 75px;
+            box-sizing: border-box;
+            margin-top: 50px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .music-player1 {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid white;
+            border-radius: 25px;
+            padding: 10px 20px;
+            margin: 0 auto;
+            color: white;
+            font-family: Arial, Helvetica, sans-serif;
+            width: 550px;
+            height: 75px;
+            box-sizing: border-box;
+            margin-top: 20px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .play-btn {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .music-player > div {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .song-title {
+            text-align: left;
+        }
+        .time-display {
+            white-space: nowrap;
+        }
+        .duration {
+            font-size: 14px;
+        }
+        .current-time {
+            font-size: 14px;
+        }
+        .time-display {
+            margin-left: 10px;
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        .modal {
+            background: linear-gradient(to bottom, #0f3057, #000000);
+            border-radius: 25px;
+            padding: 20px;
+            width: 500px;
+            height: 300px;
+            text-align: center;
+        }
+        .modal h2 {
+            margin-top: 10px;
+        }
+        .modal input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            margin-top: 35px;
+            border-radius: 10px;
+            border: 2px solid #ccc;
+            box-sizing: border-box;
+            font-size: medium;
+        }
+        .modal button {
+            padding: 20px 25px;
+            border-radius: 10px;
+            border: none;
+            background: #0f3057;
+            color: white;
+            cursor: pointer;
+            font-size: medium;
+        }
+        .modal-overlay {
+            transition: opacity 1.5s ease, transform 1.5s ease;
+        }
+        #main-content.blurred {
+            filter: blur(30px);
+        }
+        body.blurred {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div id="main-content">
+        <div class="container">
+        <div class="top-section">
+            <h1>Golf MK5 R32</h1>
+            <div class="top-flex">
+                <div class="top-descl">Srećan ti rođendan, Popove. Prvenstveno ti želim mnogo zdravlja, sreće, uspeha na svim poljima, da ti se sve želje koje si zamislio ostvare i da uvek budeš tako veseo, nasmejan i pun pozitivne energije kao i do sada.</div>
+                <img src="Slike/MK5R32.webp" alt="MK5R32" class="center">
+                <div class="top-descr">Obzirom da znam šta si sve od modifikacija uradio na svom autu, napravio sam unikatan poster na kome se nalazi tvoj auto iz snova, Golf MK5 R32. Ovaj poster treba da te motiviše da radiš na ostvarenju svog dečačkog sna i da ti isti uvek izmami osmeh na lice.</div>
+            </div>
+        </div>
+        <div class="carbon-line"></div>
+        <div class="bottom-section">
+            <div class="left">
+                <img src="Slike/MK5R32_1.webp" alt="MK5R32_1" id="img1" class="image img1">
+                <div class="descr" id="desc1">Sa koje god strane pogledaš ovaj auto, jednostavno ostavlja bez daha. Njegova moderna linija, uz snažan doprinos Bi-Xenon farova, daje mu agresivan izgled. Čim se pojavi u retrovizoru, vozači se sklanjaju, omogućavajući Golfu da prozuji pored njih.</div>
+            </div>
+            <div class="right">
+                <div class="descl" id="desc2">Kada Golf prozuji pored njih, vozačima ostaje podjednako upečatljiv pogled na zadnji kraj kao što je bio i onaj na prednji u retrovizoru. Pod tim podrazumevam istaknuta zadnja štop-svetla, kao i jedinstvene, centralno postavljene dvostruke izduvne cevi, kakve se ne mogu videti ni na jednom drugom serijskom Golfu te generacije.</div>
+                <img src="Slike/MK5R32_2.webp" alt="MK5R32_2" id="img2" class="image img2">
+            </div>
+            <div class="left">
+                <img src="Slike/MK5R32_3.webp" alt="MK5R32_3" id="img3" class="image img3">
+                <div class="descr3" id="desc3">Kako spolja, tako i iznutra, Golf ostavlja snažan utisak, a vozačevo mesto, prikazano na slici, predstavlja centar dešavanja i opremljeno je svim potrebnim elementima za potpunu kontrolu u vožnji. Dodatan užitak u vožnji donose unikatni sjajno uklopljeni cajgeri, kao i volan sa pločicom R32 koji te uvek podseća na to šta voziš. Kožna sedišta koja su savršen kompromis između komfora i trkačkih sposobnosti kao i detalj metalnih papučica dodaju utisak o kvalitetu završne obrade. Takođe, stvar koja čini celokupan užitak u vožnji boljim jeste DSG automatski menjač sa 6 brzina koji je savršeno usklađen sa motorom.</div>
+            </div>
+            <div class="right">
+                <div class="descl" id="desc4">Najbitnija stvar nalazi se ispod haube, a to je čuveni, jedan jedini i neponovljivi, VR6 motor sa 3200cm³ i šest cilindara, koji maksimalno isporučuje 350 Nm i 250 konja koji kada zagalopiraju stvaraju jedinstvenu simfoniju, za kojom se sve devojke u gradu okreću i koja nikoga ne ostavlja ravnodušnim.</div>
+                <img src="Slike/MK5R32_4.webp" alt="MK5R32_4" id="img4" class="image img4">
+            </div>
+            <div style="clear: both;"></div>
+        </div>
+        <div class="carbon-line1"></div>
+        <h2>Klikni na sliku i pogledaj video!</h2>
+        <div class="video-section">
+            <div class="video-container">
+                <video id="video" src="Slike/MK5R32V.mp4" height="500" style="display: none; border-radius: 25px; transform: translate(-50%, -50%) scale(1); transition: transform 0.5s ease; position: absolute; top: 50%; left: 50%;"></video>
+                <img id="video-poster" src="Slike/MK5R32Slika1.webp" style="height: 500px; border-radius: 25px; cursor: pointer; display: block; opacity: 1; transform: translate(-50%, -50%) scale(1); position: absolute; top: 50%; left: 50%;">
+                <button id="close-btn" style="display: none; position: absolute; top: 15px; right: -220px; background: rgba(0,0,0,0.5); color: white; border: none; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; font-size: 18px;">X</button>
+            </div>
+        </div>
+        <div class="carbon-line1"></div>
+        <div class="music-container">
+            <div class="music-section" style="grid-area: a;">
+                <div class="music-grid">
+                    <div class="audio-title1">MK5 R32 SOUND</div>
+                    <div class="music-player">
+                        <button class="play-btn" onclick="togglePlay(this)">▶</button>
+                        <div>
+                            <div class="song-title">Turiranje</div>
+                            <input type="range" class="progress-slider" min="0" max="100" value="0" oninput="seekAudio(this)">
+                        </div>
+                        <span class="time-display"><span class="current-time">0:00</span> / <span class="duration">0:00</span></span>
+                        <audio class="audio-player" src="Slike/Turiranje.mp3" preload="metadata"></audio>
+                    </div>
+                    <div class="music-player">
+                        <button class="play-btn" onclick="togglePlay(this)">▶</button>
+                        <div>
+                            <div class="song-title">Ispucavanje</div>
+                            <input type="range" class="progress-slider" min="0" max="100" value="0" oninput="seekAudio(this)">
+                        </div>
+                        <span class="time-display"><span class="current-time">0:00</span> / <span class="duration">0:00</span></span>
+                        <audio class="audio-player" src="Slike/Ispucavanje.mp3" preload="metadata"></audio>
+                    </div>
+                </div>
+            </div>
+            <div class="music-section" style="grid-area: b;">
+                <div class="music-grid">
+                    <div class="audio-title">Music</div>
+                    <div class="music-player">
+                        <button class="play-btn" onclick="togglePlay(this)">▶</button>
+                        <div>
+                            <div class="song-title">Fantazija</div>
+                            <input type="range" class="progress-slider" min="0" max="100" value="0" oninput="seekAudio(this)">
+                        </div>
+                        <span class="time-display"><span class="current-time">0:00</span> / <span class="duration">0:00</span></span>
+                        <audio class="audio-player" src="Slike/Fantazija.mp3" preload="metadata"></audio>
+                    </div>
+                    <div class="music-player">
+                        <button class="play-btn" onclick="togglePlay(this)">▶</button>
+                        <div>
+                            <div class="song-title">Baloteli</div>
+                            <input type="range" class="progress-slider" min="0" max="100" value="0" oninput="seekAudio(this)">
+                        </div>
+                        <span class="time-display"><span class="current-time">0:00</span> / <span class="duration">0:00</span></span>
+                        <audio class="audio-player" src="Slike/Baloteli.mp3" preload="metadata"></audio>
+                    </div>
+                    <div class="music-player" style="margin-bottom: 25px;">
+                        <button class="play-btn" onclick="togglePlay(this)">▶</button>
+                        <div>
+                            <div class="song-title">Bajadeira</div>
+                            <input type="range" class="progress-slider" min="0" max="100" value="0" oninput="seekAudio(this)">
+                        </div>
+                        <span class="time-display"><span class="current-time">0:00</span> / <span class="duration">0:00</span></span>
+                        <audio class="audio-player" src="Slike/Bajadeira.mp3" preload="metadata"></audio>
+                    </div>
+                </div>
+            </div>
+            <div class="music-section" style="grid-area: c;">
+                <div class="music-grid">
+                <div class="audio-title">Pusti ako smeš :D</div>
+                    <div class="music-player">
+                        <button class="play-btn" onclick="togglePlay(this)">▶</button>
+                        <div>
+                            <div class="song-title">Zlatnik</div>
+                            <input type="range" class="progress-slider" min="0" max="100" value="0" oninput="seekAudio(this)">
+                        </div>
+                        <span class="time-display"><span class="current-time">0:00</span> / <span class="duration">0:00</span></span>
+                        <audio class="audio-player" src="Slike/Zlatnik.mp3" preload="metadata"></audio>
+                    </div>
+                    <div class="music-player">
+                        <button class="play-btn" onclick="togglePlay(this)">▶</button>
+                        <div>
+                            <div class="song-title">Gde ljubav putuje</div>
+                            <input type="range" class="progress-slider" min="0" max="100" value="0" oninput="seekAudio(this)">
+                        </div>
+                        <span class="time-display"><span class="current-time">0:00</span> / <span class="duration">0:00</span></span>
+                        <audio class="audio-player" src="Slike/Gde ljubav putuje.mp3" preload="metadata"></audio>
+                    </div>
+                    <div class="music-player" style="margin-bottom: 25px;">
+                        <button class="play-btn" onclick="togglePlay(this)">▶</button>
+                        <div>
+                            <div class="song-title">Minut ljubavi</div>
+                            <input type="range" class="progress-slider" min="0" max="100" value="0" oninput="seekAudio(this)">
+                        </div>
+                        <span class="time-display"><span class="current-time">0:00</span> / <span class="duration">0:00</span></span>
+                        <audio class="audio-player" src="Slike/Minut ljubavi.mp3" preload="metadata"></audio>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="carbon-line2"></div>
+        <div style="background: linear-gradient(to bottom, #000000, #0f3057, #000000); padding: 20px;">
+            <div class="descr" style="margin: 0 auto; max-width: 500px; text-align: center; background: none;">Popove, prvenstveno nam je drago što imamo druga poput tebe jer su danas takvi retki. Ovaj poklon nastao je jednostavno tako što sam pustio mašti na volju i iskoristio svoju kreativnost i znanje koje posedujem. Ali, ovaj poklon ne bi mogao da bude ovako savršen da mi se nije pridružio naš brat Strahinja koji je učestvovao u pisanju i završnoj obradi poklona. <p>Ovim putem od srca ti čestitamo tvoj devetnaesti rođendan!</p></div>
+        </div>
+    </div>
+    <script>
+        const img1 = document.getElementById('img1');
+        const clone = document.createElement('img');
+        clone.src = 'Slike/MK5R32_1E.webp';
+        clone.alt = img1.alt;
+        clone.className = 'image clone';
+        clone.style.position = 'absolute';
+        clone.style.top = '0';
+        clone.style.left = '0';
+        clone.style.transformOrigin = 'center';
+        clone.style.zIndex = '-1';
+        clone.style.pointerEvents = 'none';
+        clone.style.opacity = '0';
+        clone.style.transform = 'rotate(0deg)';
+        img1.parentNode.appendChild(clone);
+
+        img1.addEventListener('mouseenter', () => {
+            img1.style.transform = 'translateX(0px)';
+            img1.style.transformOrigin = 'center';
+            img1.style.transition = 'transform 0.5s ease';
+            img1.style.zIndex = '2';
+            clone.style.opacity = '1';
+            clone.style.transform = 'translateX(100px)';
+            clone.style.transition = 'transform 0.5s ease, opacity 0.5s ease';
+            clone.style.zIndex = '1';
+            setTimeout(() => {
+                img1.style.transform = 'translateX(0px) scale(1.2)';
+                img1.style.transition = 'transform 0.3s ease';
+                clone.style.transform = 'translateX(500px) scale(1.2)';
+                clone.style.transition = 'transform 0.3s ease';
+            }, 200);
+        });
+        img1.addEventListener('mouseleave', () => {
+            img1.style.transform = 'translateX(0px) scale(1)';
+            img1.style.transition = 'transform 0.3s ease';
+            clone.style.transform = 'translateX(450px) scale(1)';
+            clone.style.transition = 'transform 0.3s ease';
+            setTimeout(() => {
+                img1.style.transform = 'translateX(0px) scale(1)';
+                img1.style.transition = 'transform 0.5s ease';
+                clone.style.transform = 'translateX(0px) scale(1)';
+                clone.style.transition = 'transform 0.5s ease, opacity 0.2s ease';
+                clone.style.opacity = '0';
+                img1.style.zIndex = '';
+            }, 150);
+        });
+
+        // For img2
+        const img2 = document.getElementById('img2');
+        const clone2 = document.createElement('img');
+        clone2.src = 'Slike/MK5R32_2E.webp';
+        clone2.alt = img2.alt;
+        clone2.className = 'image clone';
+        clone2.style.position = 'absolute';
+        clone2.style.top = '0';
+        clone2.style.left = 'auto';
+        clone2.style.right = '0';
+        clone2.style.transformOrigin = 'center';
+        clone2.style.zIndex = '-1';
+        clone2.style.pointerEvents = 'none';
+        clone2.style.opacity = '0';
+        clone2.style.transform = 'rotate(0deg)';
+        img2.parentNode.appendChild(clone2);
+
+        img2.addEventListener('mouseenter', () => {
+            img2.style.transform = 'translateX(0px)';
+            img2.style.transformOrigin = 'center';
+            img2.style.transition = 'transform 0.5s ease';
+            img2.style.zIndex = '2';
+            clone2.style.opacity = '1';
+            clone2.style.transform = 'translateX(-100px)';
+            clone2.style.transition = 'transform 0.5s ease, opacity 0.5s ease';
+            clone2.style.zIndex = '1';
+            setTimeout(() => {
+                img2.style.transform = 'translateX(0px) scale(1.2)';
+                img2.style.transition = 'transform 0.3s ease';
+                clone2.style.transform = 'translateX(-500px) scale(1.2)';
+                clone2.style.transition = 'transform 0.3s ease';
+            }, 200);
+        });
+        img2.addEventListener('mouseleave', () => {
+            img2.style.transform = 'translateX(0px) scale(1)';
+            img2.style.transition = 'transform 0.3s ease';
+            clone2.style.transform = 'translateX(-450px) scale(1)';
+            clone2.style.transition = 'transform 0.3s ease';
+            setTimeout(() => {
+                img2.style.transform = 'translateX(0px) scale(1)';
+                img2.style.transition = 'transform 0.5s ease';
+                clone2.style.transform = 'translateX(0px) scale(1)';
+                clone2.style.transition = 'transform 0.5s ease, opacity 0.2s ease';
+                clone2.style.opacity = '0';
+                img2.style.zIndex = '';
+            }, 150);
+        });
+
+        // For img3
+        const img3 = document.getElementById('img3');
+        const clone3 = document.createElement('img');
+        clone3.src = 'Slike/MK5R32_3E.webp';
+        clone3.alt = img3.alt;
+        clone3.className = 'image clone';
+        clone3.style.position = 'absolute';
+        clone3.style.top = '0';
+        clone3.style.left = '0';
+        clone3.style.transformOrigin = 'center';
+        clone3.style.zIndex = '-1';
+        clone3.style.pointerEvents = 'none';
+        clone3.style.opacity = '0';
+        clone3.style.transform = 'rotate(0deg)';
+        img3.parentNode.appendChild(clone3);
+
+        img3.addEventListener('mouseenter', () => {
+            img3.style.transform = 'translateX(0px)';
+            img3.style.transformOrigin = 'center';
+            img3.style.transition = 'transform 0.5s ease';
+            img3.style.zIndex = '2';
+            clone3.style.opacity = '1';
+            clone3.style.transform = 'translateX(100px)';
+            clone3.style.transition = 'transform 0.5s ease, opacity 0.5s ease';
+            clone3.style.zIndex = '1';
+            setTimeout(() => {
+                img3.style.transform = 'translateX(0px) scale(1.2)';
+                img3.style.transition = 'transform 0.3s ease';
+                clone3.style.transform = 'translateX(500px) scale(1.2)';
+                clone3.style.transition = 'transform 0.3s ease';
+            }, 200);
+        });
+        img3.addEventListener('mouseleave', () => {
+            img3.style.transform = 'translateX(0px) scale(1)';
+            img3.style.transition = 'transform 0.3s ease';
+            clone3.style.transform = 'translateX(450px) scale(1)';
+            clone3.style.transition = 'transform 0.3s ease';
+            setTimeout(() => {
+                img3.style.transform = 'translateX(0px) scale(1)';
+                img3.style.transition = 'transform 0.5s ease';
+                clone3.style.transform = 'translateX(0px) scale(1)';
+                clone3.style.transition = 'transform 0.5s ease, opacity 0.2s ease';
+                clone3.style.opacity = '0';
+                img3.style.zIndex = '';
+            }, 150);
+        });
+
+        // For img4
+        const img4 = document.getElementById('img4');
+        const clone4 = document.createElement('img');
+        clone4.src = 'Slike/MK5R32_4E.webp';
+        clone4.alt = img4.alt;
+        clone4.className = 'image clone';
+        clone4.style.position = 'absolute';
+        clone4.style.top = '0';
+        clone4.style.left = 'auto';
+        clone4.style.right = '0';
+        clone4.style.transformOrigin = 'center';
+        clone4.style.zIndex = '-1';
+        clone4.style.pointerEvents = 'none';
+        clone4.style.opacity = '0';
+        clone4.style.transform = 'rotate(0deg)';
+        img4.parentNode.appendChild(clone4);
+
+        img4.addEventListener('mouseenter', () => {
+            img4.style.transform = 'translateX(0px)';
+            img4.style.transformOrigin = 'center';
+            img4.style.transition = 'transform 0.5s ease';
+            img4.style.zIndex = '2';
+            clone4.style.opacity = '1';
+            clone4.style.transform = 'translateX(-100px)';
+            clone4.style.transition = 'transform 0.5s ease, opacity 0.5s ease';
+            clone4.style.zIndex = '1';
+            setTimeout(() => {
+                img4.style.transform = 'translateX(0px) scale(1.2)';
+                img4.style.transition = 'transform 0.3s ease';
+                clone4.style.transform = 'translateX(-500px) scale(1.2)';
+                clone4.style.transition = 'transform 0.3s ease';
+            }, 200);
+        });
+        img4.addEventListener('mouseleave', () => {
+            img4.style.transform = 'translateX(0px) scale(1)';
+            img4.style.transition = 'transform 0.3s ease';
+            clone4.style.transform = 'translateX(-450px) scale(1)';
+            clone4.style.transition = 'transform 0.3s ease';
+            setTimeout(() => {
+                img4.style.transform = 'translateX(0px) scale(1)';
+                img4.style.transition = 'transform 0.5s ease';
+                clone4.style.transform = 'translateX(0px) scale(1)';
+                clone4.style.transition = 'transform 0.5s ease, opacity 0.2s ease';
+                clone4.style.opacity = '0';
+                img4.style.zIndex = '';
+            }, 150);
+        });
+
+        // Video functionality
+        const poster = document.getElementById('video-poster');
+        const video = document.getElementById('video');
+        const closeBtn = document.getElementById('close-btn');
+
+        poster.addEventListener('click', () => {
+            poster.style.transform = 'translate(-50%, -50%) scale(1.2)';
+            poster.style.transition = 'transform 0.5s ease';
+            setTimeout(() => {
+                video.style.display = 'block';
+                video.style.transform = 'translate(-50%, -50%) scale(1.2)';
+                video.style.zIndex = '1';
+                poster.style.zIndex = '2';
+                video.play();
+                closeBtn.style.display = 'block';
+                closeBtn.style.transform = 'scale(1.2)';
+                poster.style.opacity = '0';
+                poster.style.transition = 'opacity 0.5s ease';
+            }, 500);
+        });
+
+        video.addEventListener('ended', () => {
+            video.pause();
+            video.currentTime = 0;
+            video.style.zIndex = '1';
+            poster.style.zIndex = '2';
+            closeBtn.style.display = 'none';
+            closeBtn.style.transform = 'scale(1)';
+            poster.style.opacity = '1';
+            poster.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => {
+                video.style.display = 'none';
+                poster.style.transform = 'translate(-50%, -50%) scale(1)';
+                poster.style.transition = 'transform 0.5s ease';
+            }, 500);
+        });
+
+        closeBtn.addEventListener('click', () => {
+            video.pause();
+            video.currentTime = 0;
+            closeBtn.style.display = 'none';
+            closeBtn.style.transform = 'scale(1)';
+            video.style.zIndex = '1';
+            poster.style.zIndex = '2';
+            poster.style.opacity = '1';
+            poster.style.transition = 'opacity 0.5s ease';
+            setTimeout(() => {
+                video.style.display = 'none';
+                poster.style.transform = 'translate(-50%, -50%) scale(1)';
+                poster.style.transition = 'transform 0.5s ease';
+            }, 500);
+        });
+    </script>
+    <script>
+        function togglePlay(btn) {
+            const player = btn.parentElement;
+            const audio = player.querySelector('.audio-player');
+            if (audio.paused) {
+                audio.play();
+                btn.textContent = '⏸';
+            } else {
+                audio.pause();
+                btn.textContent = '▶';
+            }
+        }
+
+        function seekAudio(slider) {
+            const player = slider.parentElement.parentElement;
+            const audio = player.querySelector('.audio-player');
+            audio.currentTime = slider.value;
+        }
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return mins + ':' + (secs < 10 ? '0' : '') + secs;
+        }
+
+        document.querySelectorAll('.audio-player').forEach(audio => {
+            audio.addEventListener('loadedmetadata', () => {
+                const slider = audio.parentElement.querySelector('.progress-slider');
+                slider.max = audio.duration;
+                const durationEl = audio.parentElement.querySelector('.duration');
+                durationEl.textContent = formatTime(audio.duration);
+            });
+            audio.addEventListener('timeupdate', () => {
+                const slider = audio.parentElement.querySelector('.progress-slider');
+                slider.value = audio.currentTime;
+                const currentEl = audio.parentElement.querySelector('.current-time');
+                currentEl.textContent = formatTime(audio.currentTime);
+            });
+            audio.addEventListener('ended', () => {
+                const playerDiv = audio.parentElement;
+                const playBtn = playerDiv.querySelector('.play-btn');
+                playBtn.textContent = '▶';
+                const slider = playerDiv.querySelector('.progress-slider');
+                slider.value = 0;
+                const currentEl = playerDiv.querySelector('.current-time');
+                currentEl.textContent = '0:00';
+            });
+        });
+        window.onload = function() {
+            document.getElementById('login-modal').style.display = 'flex';
+            document.getElementById('main-content').style.filter = 'blur(30px)';
+            document.body.classList.add('blurred');
+            document.querySelector('.modal input[type="text"]').focus();
+        };
+        function login() {
+            const username = document.querySelector('.modal input[type="text"]').value;
+            const password = document.querySelector('.modal input[type="password"]').value;
+            if (username === 'Popov' && password === 'coar32') {
+                const modal = document.getElementById('login-modal');
+                const mainContent = document.getElementById('main-content');
+                modal.style.opacity = '0';
+                modal.style.transform = 'scale(0)';
+                mainContent.style.transition = 'filter 1s ease';
+                mainContent.style.filter = 'blur(0px)';
+                document.body.classList.remove('blurred');
+                setTimeout(() => {
+                    modal.style.display = 'none';
+                }, 1000);
+            } else {
+                alert('Pogrešno korisničko ime ili lozinka');
+                document.querySelector('.modal input[type="text"]').value = '';
+                document.querySelector('.modal input[type="password"]').value = '';
+                document.querySelector('.modal input[type="text"]').focus();
+            }
+        }
+        document.querySelector('.modal input[type="text"]').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                document.querySelector('.modal input[type="password"]').focus();
+            }
+        });
+        document.querySelector('.modal input[type="password"]').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                login();
+            }
+        });
+    </script>
+    </div>
+    <div id="login-modal" class="modal-overlay">
+        <div class="modal">
+            <h2>Prijavi se</h2>
+            <input type="text" placeholder="Korisničko ime" autofocus>
+            <input type="password" placeholder="Lozinka">
+            <button onclick="login()">Prijavi se</button>
+        </div>
+    </div>
+</body>
+</html>
